@@ -1,0 +1,47 @@
+{
+  "name": "edk2-guid-hover",
+  "displayName": "EDK2 GUID Hover",
+  "description": "Shows BASE_NAME and protocol names on hover for GUIDs found in .inf and .dec files",
+  "version": "0.0.1",
+  "readme": "README.md",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "EDK2 GUID Hover",
+      "properties": {
+        "edk2GuidHover.scanPaths": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Additional absolute paths to scan for .inf and .dec files (in addition to the workspace root). Example: [\"/home/user/edk2\", \"/opt/edk2-platforms\"]"
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "log",
+        "extensions": [".log"],
+        "mimetypes": ["text/plain"]
+      }
+    ],
+    "commands": [
+      {
+        "command": "edk2GuidHover.rescan",
+        "title": "EDK2: Rescan GUID Index"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
